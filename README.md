@@ -430,6 +430,17 @@ UI 结构：
 - **Embedding API**：SiliconFlow BGE-M3（免费，用于 RAG 向量检索）
 - **MCP 协议**：Streamable HTTP Transport，JSON-RPC 2.0
 
+## 兼容性（社区验证报告）
+
+以下兼容性数据来自 issue #1 的报告（@QiongQigc），属于社区真机验证，本仓库尚未提交对应的 API 26 构建配置。
+
+- **设备与系统**：HUAWEI Mate 70 Pro+，HarmonyOS 7.0.0 正式版（API 26）
+- **构建**：DevEco Studio + HarmonyOS SDK 26.0.0，clean build 约 58 秒，无报错；报告者的配置里 `compileSdkVersion` 为 26，`compatibleSdkVersion` 保持 21 不变
+- **真机验证通过的功能**：聊天、文件工具（写入 / 读取）、持久化记忆、定时任务，DeepSeek API 连通正常
+- **报告者观察到的差异**：web_search 工具在中国大陆不可用（DuckDuckGo 超时、fetch 返回 HTTP 400），报告者认为这是网络环境所致，并建议提供可配置的搜索后端
+
+仓库当前的 `build-profile.json5` 仍声明 `targetSdkVersion` 为 `6.0.1(21)`、`compatibleSdkVersion` 为 `6.0.0(20)`，上面的 API 26 结论来自该社区报告，不代表仓库已针对 API 26 做过自身验证。
+
 ## 使用方法
 
 1. 用 DevEco Studio 打开项目
